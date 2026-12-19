@@ -1,0 +1,184 @@
+{
+  "login": "miyanaga",
+  "owners": [
+    "miyanaga",
+    "ideamans"
+  ],
+  "hero": {
+    "eyebrow": "ideaman's Inc. · Founder & CEO",
+    "name": "Kunihiko Miyanaga",
+    "name_ja": "宮永 邦彦",
+    "role": "Full-stack AI engineer · Sapporo, Japan",
+    "bio": [
+      "Making the web faster since 2005: LightFile, LightFile Proxy, Speed is Money, and a patented page-speed system (JP / US).",
+      "These days I build CLIs and harnesses that let AI agents do real work.",
+      "Self-taught from age 10. Once stepped into the ring for a pro boxing debut at Korakuen Hall."
+    ],
+    "chips": [
+      "Page speed",
+      "Image optimization",
+      "AI agents",
+      "Go",
+      "TypeScript"
+    ],
+    "link": "https://www.ideamans.com/about/",
+    "credit": "Photo by KATO SHU FRPS · Calligraphy by @choaraccho"
+  },
+  "featured": {
+    "title": "Featured",
+    "subtitle": "Hand-picked, ordered by stars",
+    "repos": [
+      "ideamans/pagespeed-quest",
+      "ideamans/go-loadshow",
+      "ideamans/gridgram",
+      "ideamans/chartjs2img",
+      "ideamans/vitepress-daisyui-theme",
+      "ideamans/vitepress-machine-readability",
+      "ideamans/go-llm-cli-kit",
+      "ideamans/mtb"
+    ]
+  },
+  "recent": {
+    "title": "Recent work",
+    "subtitle": "Newest public repositories, refreshed daily",
+    "count": 4,
+    "within_days": 365,
+    "exclude": [
+      "homebrew-tap",
+      "mtb-extensions",
+      "ideamans-zenn",
+      "claude-public-plugins",
+      "claude-private-plugins",
+      ".github",
+      "miyanaga"
+    ]
+  },
+  "series": {
+    "title": "AI-ready CLIs",
+    "text": "Command-line tools that wrap an API faithfully and teach agents how to use them, from one source of knowledge: an llm subcommand, a Claude plugin and context7.",
+    "owner": "ideamans",
+    "suffix": "-cli",
+    "extra": [
+      "mtb"
+    ],
+    "link": "https://github.com/ideamans?q=cli&type=all"
+  },
+  "recognition": {
+    "patents": [
+      {
+        "title": "US Patent 12,346,648 B2",
+        "subtitle": "Page display speed improvement · 2025"
+      },
+      {
+        "title": "JP Patent No. 7120694",
+        "subtitle": "Page display speed improvement · 2022"
+      }
+    ],
+    "certifications": [
+      {
+        "title": "AWS Certified Solutions Architect",
+        "subtitle": "Associate · 2025"
+      },
+      {
+        "title": "JDLA Deep Learning for GENERAL",
+        "subtitle": "G検定 · 2025"
+      },
+      {
+        "title": "Data Scientist Certification",
+        "subtitle": "Literacy level · 2026"
+      },
+      {
+        "title": "UX Certification",
+        "subtitle": "Basic · 2026"
+      },
+      {
+        "title": "Bookkeeping, Grade 3",
+        "subtitle": "Japan Chamber of Commerce · 2026"
+      },
+      {
+        "title": "First-class boat license",
+        "subtitle": "MLIT · 2021"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "year": "1977",
+      "event": "Born in Iwamizawa, Hokkaido"
+    },
+    {
+      "year": "1998",
+      "event": "Graduated from NIT Tomakomai College"
+    },
+    {
+      "year": "2000",
+      "event": "Moved to Tokyo, joined e-Agency"
+    },
+    {
+      "year": "2002",
+      "event": "WebScan, Japan's first full-page capture for IE"
+    },
+    {
+      "year": "2005",
+      "event": "Founded ideaman's Inc."
+    },
+    {
+      "year": "2008",
+      "event": "Built KeitaiKit for Movable Type"
+    },
+    {
+      "year": "2015",
+      "event": "Built LightFile, a web image optimizer"
+    },
+    {
+      "year": "2019",
+      "event": "LightFile Proxy, image conversion on AWS"
+    },
+    {
+      "year": "2022",
+      "event": "Patent granted: page speed improvement system (JP)"
+    },
+    {
+      "year": "2023",
+      "event": "Built Speed is Money, analytics focused on site speed"
+    },
+    {
+      "year": "2025",
+      "event": "Same patent granted in the US (12,346,648 B2)"
+    }
+  ],
+  "links": [
+    {
+      "label": "ideaman's Inc.",
+      "url": "https://www.ideamans.com/"
+    },
+    {
+      "label": "Blog",
+      "url": "https://blog.ideamans.com/"
+    },
+    {
+      "label": "Notes",
+      "url": "https://notes.ideamans.com/"
+    },
+    {
+      "label": "ideamans on GitHub",
+      "url": "https://github.com/ideamans"
+    }
+  ],
+  "descriptions": {
+    "kiosk-museum": "A web app for a portrait kiosk: shows one museum artwork at a time with a Japanese caption written by Gemini Flash.",
+    "kiosk-view": "A web app for a portrait kiosk that loops vertical videos from around the world (Pixabay) full screen.",
+    "my-voice-gen-experiment": "Recording my own voice and letting a local Qwen3-TTS imitate it, then comparing the two.",
+    "sunon-desk-scheduler": "An ESP32 presses the memory buttons of a Sunon standing desk to move it at fixed times every day.",
+    "ai-self-portrait": "AI draws its own self-portrait: the inside of a model, painted with Nano Banana, Blender and Three.js.",
+    "my-kube-tui": "A read-only TUI that looks at Kubernetes from just two angles: the app and the infrastructure.",
+    "TenKeysTyping": "A macOS typing game for the numeric keypad, with accuracy and speed charts.",
+    "mtb": "Build a Movable Type site from the command line through the Data API v7.",
+    "vitepress-machine-readability": "Make VitePress sites readable for search engines and AI: OGP, JSON-LD and a build-time lint.",
+    "hatena-blog-cli": "Manage Hatena Blog entries through the AtomPub API.",
+    "third-party-analyzer": "Measure what third-party tags cost a page (requests, bytes, CPU, TBT) and how much stopping them all would win.",
+    "google-play-developer-publishing-cli": "A non-interactive CLI (gplay) for the Google Play Developer Publishing API.",
+    "apple-app-store-connect-cli": "An App Store Connect API CLI with AWS-style credential profiles.",
+    "mautic-cli": "A CLI for the Mautic REST API with profiles, OAuth2 and `mautic llm` for agents."
+  }
+}
