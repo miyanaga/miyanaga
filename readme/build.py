@@ -292,49 +292,35 @@ def signature(theme: dict) -> tuple[str, int, int]:
     return base64.b64encode(buf.getvalue()).decode(), im.width, im.height
 
 
-def photo() -> str:
-    im = Image.open(HERE / "miyanaga.webp").convert("RGB").resize((480, 480), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "WEBP", quality=80)
-    return base64.b64encode(buf.getvalue()).decode()
-
-
 def hero(fonts: Fonts, c: dict, theme: dict) -> Canvas:
-    """Photo | calligraphy name | profile text."""
+    """Calligraphy name on the left, profile text on the right."""
     h = c["hero"]
-    cv = Canvas(fonts, W, 360, theme)
+    cv = Canvas(fonts, W, 290, theme)
     cv.card()
-    # photo fills the left of the card, clipped to its rounded corners
-    pw, ph = 250, cv.h - 9
-    cv.raw(f'<clipPath id="ph"><rect x="4.5" y="4.5" width="{W - 9}" height="{ph}" rx="14"/></clipPath>'
-           f'<image x="4.5" y="4.5" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice" '
-           f'clip-path="url(#ph)" href="data:image/webp;base64,{photo()}"/>')
-    cv.rect(4.5 + pw, 4.5, 0.8, ph, theme["line"])
 
-    # calligraphy, smaller, to the left of the profile text
     sig, sw, sh = signature(theme)
     iw = 180
     ih = iw * sh / sw
-    sx = 4.5 + pw + 24
-    cv.raw(f'<image x="{sx}" y="{(cv.h - ih) / 2 - 10:.1f}" width="{iw}" height="{ih:.1f}" '
+    sx = 40
+    cv.raw(f'<image x="{sx}" y="{(cv.h - ih) / 2 - 8:.1f}" width="{iw}" height="{ih:.1f}" '
            f'href="data:image/webp;base64,{sig}"/>')
-    for i, line in enumerate(h["credit"].split(" · ")):
-        cv.text(sx + 6, cv.h - 36 + i * 14, line, 9.5, fill=theme["dim"])
+    cv.text(sx + 6, cv.h - 24, h["credit"], 9.5, fill=theme["dim"])
+    cv.rect(sx + iw + 36, 32, 0.8, cv.h - 64, theme["line"])
 
-    x = sx + iw + 28
-    maxw = W - x - 30
-    cv.text(x, 46, h["eyebrow"].upper(), 10.5, 700, "mono", theme["accent"], ls=1)
-    cv.text(x, 80, h["name"], 24, 700)
-    cv.text(x, 104, h["role"], 13, fill=theme["mute"])
-    y = 134
+    x = sx + iw + 72
+    maxw = W - x - 36
+    cv.text(x, 52, h["eyebrow"].upper(), 10.5, 700, "mono", theme["accent"], ls=1)
+    cv.text(x, 86, h["name"], 24, 700)
+    cv.text(x, 110, h["role"], 13, fill=theme["mute"])
+    y = 140
     for para in h["bio"]:
         y = cv.paragraph(x, y, para, maxw, 12.5, 1.55, fill=theme["fg"]) + 5
-    cx, cy = x, max(y + 6, cv.h - 84)
+    cx, cy = x, y + 8
     for chip in h["chips"]:
-        w = fonts.width(chip, 11, "mono") + 20
-        if cx + w > W - 30:
-            cx, cy = x, cy + 30
         cx += cv.chip(cx, cy, chip, 11) + 6
+    cv.h = int(cy + 23 + 30)
+    cv.parts[0] = (f'<rect x="4.5" y="4.5" width="{W - 9}" height="{cv.h - 9}" rx="14" '
+                   f'fill="{theme["bg"]}" stroke="{theme["line"]}"/>')
     return cv
 
 
