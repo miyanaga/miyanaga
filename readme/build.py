@@ -300,32 +300,41 @@ def photo() -> str:
 
 
 def hero(fonts: Fonts, c: dict, theme: dict) -> Canvas:
+    """Photo | calligraphy name | profile text."""
     h = c["hero"]
-    cv = Canvas(fonts, W, 410, theme)
+    cv = Canvas(fonts, W, 360, theme)
     cv.card()
     # photo fills the left of the card, clipped to its rounded corners
-    pw, ph = 300, cv.h - 9
+    pw, ph = 250, cv.h - 9
     cv.raw(f'<clipPath id="ph"><rect x="4.5" y="4.5" width="{W - 9}" height="{ph}" rx="14"/></clipPath>'
            f'<image x="4.5" y="4.5" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice" '
            f'clip-path="url(#ph)" href="data:image/webp;base64,{photo()}"/>')
     cv.rect(4.5 + pw, 4.5, 0.8, ph, theme["line"])
-    cv.raw(f'<rect x="4.5" y="{cv.h - 34}" width="{pw}" height="29.5" fill="#000" fill-opacity="0.35" clip-path="url(#ph)"/>')
-    cv.text(20, cv.h - 15, h["credit"], 10, fill="#ffffff")
 
-    x = 4.5 + pw + 36
-    maxw = W - x - 32
-    cv.text(x, 50, h["eyebrow"].upper(), 11, 700, "mono", theme["accent"], ls=1.2)
+    # calligraphy, smaller, to the left of the profile text
     sig, sw, sh = signature(theme)
-    iw = 290
+    iw = 180
     ih = iw * sh / sw
-    cv.raw(f'<image x="{x - 6}" y="62" width="{iw}" height="{ih:.1f}" href="data:image/webp;base64,{sig}"/>')
-    cv.text(x, 62 + ih + 30, h["role"], 14, fill=theme["mute"])
-    y = 62 + ih + 62
+    sx = 4.5 + pw + 24
+    cv.raw(f'<image x="{sx}" y="{(cv.h - ih) / 2 - 10:.1f}" width="{iw}" height="{ih:.1f}" '
+           f'href="data:image/webp;base64,{sig}"/>')
+    for i, line in enumerate(h["credit"].split(" · ")):
+        cv.text(sx + 6, cv.h - 36 + i * 14, line, 9.5, fill=theme["dim"])
+
+    x = sx + iw + 28
+    maxw = W - x - 30
+    cv.text(x, 46, h["eyebrow"].upper(), 10.5, 700, "mono", theme["accent"], ls=1)
+    cv.text(x, 80, h["name"], 24, 700)
+    cv.text(x, 104, h["role"], 13, fill=theme["mute"])
+    y = 134
     for para in h["bio"]:
-        y = cv.paragraph(x, y, para, maxw, 13, 1.55, fill=theme["fg"]) + 6
-    cx = x
+        y = cv.paragraph(x, y, para, maxw, 12.5, 1.55, fill=theme["fg"]) + 5
+    cx, cy = x, max(y + 6, cv.h - 84)
     for chip in h["chips"]:
-        cx += cv.chip(cx, cv.h - 54, chip, 11) + 6
+        w = fonts.width(chip, 11, "mono") + 20
+        if cx + w > W - 30:
+            cx, cy = x, cy + 30
+        cx += cv.chip(cx, cy, chip, 11) + 6
     return cv
 
 
